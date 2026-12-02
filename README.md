@@ -18,4 +18,5 @@ Adults aged 21 and above who enjoy online casino games and sports betting and wa
 - One Khyle V. Siochi
 - Justin Jeremy C. Tania
 - Francis Aaron R. Ruzgal
-- Alfred Su pogi (Alfred's commit)
+- Alfred Su pangit <3
+- Mark Daniel Asilo
