@@ -20,3 +20,4 @@ Adults aged 21 and above who enjoy online casino games and sports betting and wa
 - Francis Aaron R. Ruzgal
 - Alfred Su pangit <3
 - Mark Daniel Asilo
+- Angellana Crisologo
