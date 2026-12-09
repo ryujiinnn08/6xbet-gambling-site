@@ -1,0 +1,44 @@
+/* Chatbot. z-index stays below Bootstrap modals (1040+) so it never covers a game. */
+#botToggle {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 1030;
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 3px solid var(--yellow);
+  background: linear-gradient(135deg, var(--red), var(--orange));
+  font-size: 1.6rem; box-shadow: 0 8px 24px #8d0b1a66;
+}
+#botPanel {
+  position: fixed; right: 1rem; bottom: 5.5rem; z-index: 1030;
+  width: min(360px, calc(100vw - 2rem));
+  height: min(520px, calc(100vh - 7rem));
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 1rem;
+  box-shadow: 0 16px 40px #8d0b1a40;
+}
+#botPanel[hidden] { display: none; }
+#botPanel header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.7rem 1rem; color: #fff;
+  background: linear-gradient(90deg, var(--deep), var(--red) 55%, var(--orange));
+}
+#botPanel header small { display: block; opacity: 0.85; font-size: 0.72rem; }
+#botClose { background: none; border: 0; color: #fff; font-size: 1.1rem; }
+#botLog {
+  flex: 1; overflow-y: auto; position: relative; padding: 0.75rem;
+  display: flex; flex-direction: column; gap: 0.5rem; background: var(--bg);
+}
+.bot-msg {
+  max-width: 85%; padding: 0.5rem 0.75rem; border-radius: 0.9rem; flex-shrink: 0;
+  font-size: 0.9rem; white-space: pre-line; overflow-wrap: anywhere;
+}
+.bot-msg.bot { align-self: flex-start; background: var(--panel2); border-bottom-left-radius: 0.2rem; }
+.bot-msg.user { align-self: flex-end; background: var(--red); color: #fff; border-bottom-right-radius: 0.2rem; }
+#botChips { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.5rem 0.75rem 0; max-height: 96px; overflow-y: auto; }
+#botChips button {
+  background: #fff; border: 1px solid var(--orange); color: var(--deep);
+  border-radius: 2rem; padding: 0.2rem 0.65rem; font-size: 0.78rem; font-weight: 700;
+}
+#botChips button:hover { background: var(--panel2); }
+#botForm { display: flex; gap: 0.5rem; padding: 0.75rem; }
+#botForm input { flex: 1; min-width: 0; border: 2px solid var(--line); border-radius: 0.6rem; padding: 0.45rem 0.7rem; }
+#botForm input:focus { outline: none; border-color: var(--orange); }
+#botForm button { background: var(--yellow); border: 0; border-radius: 0.6rem; padding: 0 0.9rem; font-weight: 800; color: #3a0a00; }
