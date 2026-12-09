@@ -1,464 +1,168 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>6xbEt</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<style>
-:root{--bg:#0f212e;--panel:#1a2c38;--panel2:#213743;--line:#2f4553;--muted:#b1bad3;--accent:#1475e1;--go:#00e701}
-body{background:radial-gradient(1200px 500px at 70% -10%,#17405a55,transparent),var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-a{text-decoration:none}
-.navbar{background:var(--panel)!important;border-bottom:1px solid var(--line)}
-.navbar-brand{font-weight:900;font-size:1.6rem;letter-spacing:-.5px;background:linear-gradient(90deg,#fff,#00e701);-webkit-background-clip:text;background-clip:text;color:transparent!important}
-.nav-link{color:var(--muted);font-weight:600;border-radius:.5rem}
-.nav-link:hover,.nav-link.active{color:#fff;background:var(--panel2)}
-.balance{background:var(--bg);border:1px solid var(--line);border-radius:2rem;padding:.25rem .3rem .25rem 1rem;display:inline-flex;align-items:center;gap:.75rem;font-weight:700;color:#fff;transition:.2s}
-.balance:hover{border-color:var(--go);box-shadow:0 0 14px #00e70144}
-.balance .wi{border-radius:50%;width:34px;height:34px;display:grid;place-items:center;background:var(--accent)}
-.pulse{animation:pulse .5s}@keyframes pulse{50%{color:var(--go);transform:scale(1.12)}}
-.side{background:var(--panel);border-radius:1rem;padding:.75rem;position:sticky;top:1rem}
-.side a{display:flex;justify-content:space-between;color:#fff;font-weight:600;padding:.65rem .75rem;border-radius:.5rem;transition:.15s}
-.side a:hover{background:var(--panel2);padding-left:1rem}
-.side small{display:block;color:var(--muted);font-weight:600;padding:.75rem .75rem .25rem}
-.banner{background:var(--panel2);border-radius:1rem;overflow:hidden;display:block;color:#fff;transition:.25s}
-.banner:hover{transform:translateY(-4px);box-shadow:0 10px 30px #0008;color:#fff}
-.banner .art{height:190px;padding:1.25rem;font-size:1.8rem;font-weight:900;position:relative;overflow:hidden}
-.banner .foot{display:flex;justify-content:space-between;padding:.9rem 1.25rem;font-weight:700}
-.banner .foot span{color:var(--muted);font-weight:500}
-.art.casino{background:linear-gradient(135deg,#0b3a8f,#1d6fe0)}
-.art.sports{background:linear-gradient(135deg,#0a5a3a,#1d9a5e)}
-.fl{position:absolute;font-size:3.4rem;animation:fl 3s ease-in-out infinite alternate;filter:drop-shadow(0 6px 8px #0006)}
-@keyframes fl{to{transform:translateY(-14px) rotate(10deg)}}
-.search{background:var(--bg);border:1px solid var(--line);border-radius:.75rem;color:#fff;padding:.9rem 1rem}
-.search:focus{background:var(--bg);color:#fff;border-color:var(--go);box-shadow:0 0 0 3px #00e70122}
-.vip{background:var(--panel);border-radius:1rem;padding:1rem 1.25rem}
-.vip .progress{height:8px;background:var(--panel2)}
-.vip .progress-bar{background:linear-gradient(90deg,#1475e1,#00e701);transition:width .6s}
-h2.sec{font-size:1.3rem;font-weight:700;margin:1.75rem 0 .75rem}
-.game{border-radius:.9rem;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1rem;color:#fff;font-weight:900;font-size:1.25rem;text-transform:uppercase;line-height:1.1;transition:.2s}
-.game:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 12px 28px #000a;color:#fff}
-.game .ic{font-size:3.4rem;margin-bottom:.6rem;filter:drop-shadow(0 6px 6px #0006)}
-.game small{font-size:.6rem;letter-spacing:2px;opacity:.8;margin-top:.4rem;font-weight:600}
-.playing{color:var(--muted);font-size:.9rem;margin-top:.4rem}
-.playing::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--go);margin-right:.4rem}
-footer{background:var(--panel);border-top:1px solid var(--line);color:var(--muted)}
-.rg-card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.25rem;height:100%;transition:.2s}
-.rg-card:hover{transform:translateY(-4px);border-color:var(--go);box-shadow:0 10px 30px #0008}
-.rg-card .ic{font-size:2rem;margin-bottom:.5rem}
-.rg-card p{color:var(--muted);margin-bottom:0}
-/* modal + games */
-.modal-content{background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:1rem}
-.stage{background:var(--bg);border:1px solid var(--line);border-radius:1rem;padding:1rem}
-.lbl{color:var(--muted);font-weight:600;margin-bottom:.4rem}.lbl b{color:#fff;margin-left:.4rem}
-.hand{display:flex;gap:.5rem;min-height:84px;flex-wrap:wrap}
-.pc{width:56px;height:80px;border-radius:.5rem;background:#fff;color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.1rem;animation:deal .3s}
-.pc.red{color:#e11d48}.pc.dim{opacity:.45;transform:scale(.85)}
-.pc.back{background:repeating-linear-gradient(45deg,#1475e1,#1475e1 6px,#0b4a9c 6px,#0b4a9c 12px)}
-@keyframes deal{from{transform:translateY(-20px) rotate(-6deg);opacity:0}}
-.res{min-height:1.8rem;font-weight:800;text-align:center;margin-top:.75rem;font-size:1.1rem}
-.res.win{color:var(--go)}.res.lose{color:#ff4d6d}.res.push{color:#ffd23f}
-.btn-go{background:var(--go);color:#04210a;font-weight:800;border:0}.btn-go:hover{background:#2cff3a;color:#04210a}
-.btn-alt{background:var(--panel2);color:#fff;font-weight:700;border:1px solid var(--line)}.btn-alt:hover{background:#2d4a5a;color:#fff}
-.btn:disabled{opacity:.45}
-.inp{background:var(--bg);color:#fff;border-color:var(--line)}.inp:focus{background:var(--bg);color:#fff;border-color:var(--go);box-shadow:none}
-.chips{display:flex;gap:.3rem;flex-wrap:wrap}.chip{padding:.15rem .5rem;border-radius:1rem;font-size:.75rem;font-weight:800;color:#111}
-.ball{width:96px;height:96px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:900;border:4px solid #ffd23f}
-.ball.r{background:#e11d48}.ball.b{background:#111}.ball.g{background:#16a34a}
-.sky{position:relative;height:260px;overflow:hidden;padding:0;background:linear-gradient(#0b1b3f,#1d6fe0)}
-.sky.crashed{background:linear-gradient(#3b0d17,#7a1f2e)}
-.big{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:3rem;font-weight:900;text-shadow:0 4px 16px #0008}
-.plane{position:absolute;font-size:2.2rem}
-.road{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.5rem;position:relative}
-.lane{min-width:62px;height:84px;border-radius:.6rem;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);font-weight:700}
-.lane.done{background:#0f3d24;color:var(--go)}.lane.here{border-color:var(--go);font-size:1.8rem}
-.lane.next{border-color:#ffd23f}.lane.hit{background:#4a1220;border-color:#ff4d6d;font-size:1.5rem}
-.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;max-width:380px;margin:auto}
-.tile{aspect-ratio:1;border:0;border-radius:.6rem;background:var(--panel2);font-size:1.6rem;transition:.15s}
-.tile:not(:disabled):hover{background:#2d4a5a;transform:translateY(-2px)}
-.tile.gem{background:#0f3d24}.tile.mine{background:#2a3b47}.tile.boom{background:#7a1f2e}.tile.dim{opacity:.4}
-#toasts{position:fixed;top:1rem;right:1rem;z-index:2000;display:flex;flex-direction:column;gap:.5rem}
-.tst{background:var(--panel2);border-left:4px solid var(--accent);padding:.6rem 1rem;border-radius:.5rem;font-weight:700;animation:deal .3s;box-shadow:0 6px 20px #0008}
-.tst.win{border-color:var(--go)}.tst.bad{border-color:#ff4d6d}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6xbEt</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-<div id="toasts"></div>
+  <div id="toasts"></div>
 
-<!-- 5. Dark navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark">
-  <div class="container-fluid px-3 px-lg-4">
-    <a class="navbar-brand" href="#" data-go="home">6xbEt</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-    <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item"><a class="nav-link active" href="#" data-go="home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#" data-go="about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#" data-go="contact">Contact</a></li>
-      </ul>
-      <button class="balance mt-2 mt-lg-0" data-go="wallet" aria-label="Open wallet"><span id="bal">₱0.00</span><span class="wi">💼</span></button>
+  <!-- Top Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand" href="#" data-go="home">6xbEt</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#" data-go="home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-go="about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-go="contact">Contact</a></li>
+        </ul>
+        <button class="balance mt-2 mt-lg-0" data-go="wallet" aria-label="Open wallet">
+          <span id="bal">₱0.00</span>
+          <span class="wi">💼</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <div class="container-fluid px-3 px-lg-4 py-4">
+    <div class="row g-4">
+
+      <!-- Left Sidebar -->
+      <aside class="col-lg-3 col-xl-2 d-none d-lg-block">
+        <div class="side">
+          <a href="#" data-go="casino">Casino <span>&rsaquo;</span></a>
+          <a href="#" data-go="sports">Sports <span>&rsaquo;</span></a>
+          <small>Rewards</small>
+          <a href="#" data-go="promos">Promotions <span>&rsaquo;</span></a>
+          <a href="#" data-go="challenges">Challenges</a>
+          <a href="#" data-go="vip">VIP Club</a>
+          <small>Inside 6xbEt</small>
+          <a href="#" data-go="affiliate">Affiliate</a>
+          <a href="#" data-go="sponsors">Sponsorships <span>&rsaquo;</span></a>
+          <a href="#" data-go="rg">Responsible Gambling</a>
+          <a href="#" data-go="blog">Blog</a>
+          <a href="#" data-go="forum">Forum</a>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="col-12 col-lg-9 col-xl-10">
+
+        <!-- Hero Banners -->
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <a href="#" class="banner" data-go="casino">
+              <div class="art casino">
+                CASINO
+                <span class="fl" style="left:45%;top:30%">💎</span>
+                <span class="fl" style="left:62%;top:18%;animation-delay:.6s">🎲</span>
+                <span class="fl" style="left:78%;top:42%;animation-delay:1.1s">♠️</span>
+              </div>
+              <div class="foot">Play Now <span data-n="37970">37,970 playing</span></div>
+            </a>
+          </div>
+          <div class="col-12 col-md-6">
+            <a href="#" class="banner" data-go="sports">
+              <div class="art sports">
+                SPORTS
+                <span class="fl" style="left:48%;top:28%">🏆</span>
+                <span class="fl" style="left:68%;top:20%;animation-delay:.7s">⚽</span>
+                <span class="fl" style="left:82%;top:46%;animation-delay:1.2s">🏁</span>
+              </div>
+              <div class="foot">Bet Now <span data-n="18812" data-w="betting">18,812 betting</span></div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <input id="q" type="search" class="form-control search mt-4" placeholder="Search games (Ctrl + K)">
+
+        <!-- VIP Progress -->
+        <h2 class="sec">VIP Progress &rsaquo;</h2>
+        <div class="vip">
+          <div class="d-flex justify-content-between mb-2"><strong>aaron</strong><span id="vipPct">0.00%</span></div>
+          <div class="progress"><div id="vipBar" class="progress-bar" style="width:2%"></div></div>
+          <div class="d-flex justify-content-between mt-2 text-secondary"><span>Unranked</span><span>Bronze</span></div>
+        </div>
+
+        <!-- Casino Games Section -->
+        <h2 class="sec" id="gh">Casino Games &rsaquo;</h2>
+        <div class="row g-3" id="games"></div>
+
+        <!-- Sportsbook Section -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 mb-2 gap-2" id="sports-section">
+          <h2 class="sec my-0">Live &amp; Upcoming Sports &rsaquo;</h2>
+          <div class="sports-filter">
+            <button class="sports-tab active" data-sport-filter="all">All</button>
+            <button class="sports-tab" data-sport-filter="basketball">🏀 Basketball</button>
+            <button class="sports-tab" data-sport-filter="football">⚽ Football</button>
+            <button class="sports-tab" data-sport-filter="esports">🎮 Esports</button>
+          </div>
+        </div>
+        <div class="row g-3" id="sportsList"></div>
+
+        <!-- Responsible Gambling Section -->
+        <h2 class="sec" id="rg-section">Play Responsibly &rsaquo;</h2>
+        <div class="row g-3">
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="rg-card"><div class="ic">💰</div><h5 class="fw-bold">Deposit Limits</h5><p>Set how much you can deposit.</p></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="rg-card"><div class="ic">⏱️</div><h5 class="fw-bold">Session Timers</h5><p>Get reminders when you play too long.</p></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="rg-card"><div class="ic">🛑</div><h5 class="fw-bold">Self-Exclusion</h5><p>Take a break whenever you need to.</p></div>
+          </div>
+        </div>
+        <button class="btn btn-alt mt-3" data-go="rg">Learn more about responsible gambling</button>
+
+      </main>
     </div>
   </div>
-</nav>
 
-<div class="container-fluid px-3 px-lg-4 py-4">
-  <div class="row g-4">
-    <aside class="col-lg-3 col-xl-2 d-none d-lg-block">
-      <div class="side">
-        <a href="#" data-go="casino">Casino <span>&rsaquo;</span></a>
-        <a href="#" data-go="sports">Sports <span>&rsaquo;</span></a>
-        <small>Rewards</small>
-        <a href="#" data-go="promos">Promotions <span>&rsaquo;</span></a>
-        <a href="#" data-go="challenges">Challenges</a>
-        <a href="#" data-go="vip">VIP Club</a>
-        <small>Inside 6xbEt</small>
-        <a href="#" data-go="affiliate">Affiliate</a>
-        <a href="#" data-go="sponsors">Sponsorships <span>&rsaquo;</span></a>
-        <a href="#" data-go="rg">Responsible Gambling</a>
-        <a href="#" data-go="blog">Blog</a>
-        <a href="#" data-go="forum">Forum</a>
+  <!-- Footer -->
+  <footer class="text-center py-3">
+    <small>&copy; 2026 Team 6xBet &middot; Demo credits only. No real money.</small>
+  </footer>
+
+  <!-- Casino Game Modal -->
+  <div class="modal fade" id="gameModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header border-secondary">
+          <h5 id="gTitle" class="modal-title fw-bold"></h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="gBody"></div>
       </div>
-    </aside>
-
-    <main class="col-12 col-lg-9 col-xl-10">
-      <!-- 6. Hero -->
-      <div class="row g-3">
-        <div class="col-12 col-md-6">
-          <a href="#" class="banner" data-go="casino">
-            <div class="art casino">CASINO<span class="fl" style="left:45%;top:30%">💎</span><span class="fl" style="left:62%;top:18%;animation-delay:.6s">🎲</span><span class="fl" style="left:78%;top:42%;animation-delay:1.1s">♠️</span></div>
-            <div class="foot">Play Now <span data-n="37970">37,970 playing</span></div>
-          </a>
-        </div>
-        <div class="col-12 col-md-6">
-          <a href="#" class="banner" data-go="sports">
-            <div class="art sports">SPORTS<span class="fl" style="left:48%;top:28%">🏆</span><span class="fl" style="left:68%;top:20%;animation-delay:.7s">⚽</span><span class="fl" style="left:82%;top:46%;animation-delay:1.2s">🏁</span></div>
-            <div class="foot">Bet Now <span data-n="18812" data-w="betting">18,812 betting</span></div>
-          </a>
-        </div>
-      </div>
-
-      <input id="q" type="search" class="form-control search mt-4" placeholder="Search games (Ctrl + K)">
-
-      <h2 class="sec">VIP Progress &rsaquo;</h2>
-      <div class="vip">
-        <div class="d-flex justify-content-between mb-2"><strong>aaron</strong><span id="vipPct">0.00%</span></div>
-        <div class="progress"><div id="vipBar" class="progress-bar" style="width:2%"></div></div>
-        <div class="d-flex justify-content-between mt-2 text-secondary"><span>Unranked</span><span>Bronze</span></div>
-      </div>
-
-      <!-- 7. Game cards -->
-      <h2 class="sec" id="gh">Casino Games &rsaquo;</h2>
-      <div class="row g-3" id="games"></div>
-            <!-- PLAY RESPONSIBLY (added by Tania) -->
-      <h2 class="sec" id="rg-section">Play Responsibly &rsaquo;</h2>
-      <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="rg-card"><div class="ic">💰</div><h5 class="fw-bold">Deposit Limits</h5><p>Set how much you can deposit.</p></div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="rg-card"><div class="ic">⏱️</div><h5 class="fw-bold">Session Timers</h5><p>Get reminders when you play too long.</p></div>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="rg-card"><div class="ic">🛑</div><h5 class="fw-bold">Self-Exclusion</h5><p>Take a break whenever you need to.</p></div>
-        </div>
-      </div>
-      <button class="btn btn-alt mt-3" data-go="rg">Learn more about responsible gambling</button>
-    </main>
+    </div>
   </div>
-</div>
 
-<!-- 9. Footer -->
-<footer class="text-center py-3"><small>&copy; 2026 Team 6xBet &middot; Demo credits only. No real money.</small></footer>
+  <!-- Info / Sports Slip / History Modal -->
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-secondary">
+          <h5 id="iTitle" class="modal-title fw-bold"></h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="iBody"></div>
+      </div>
+    </div>
+  </div>
 
-<div class="modal fade" id="gameModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
-  <div class="modal-header border-secondary"><h5 id="gTitle" class="modal-title fw-bold"></h5><button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
-  <div class="modal-body" id="gBody"></div>
-</div></div></div>
-<div class="modal fade" id="infoModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-  <div class="modal-header border-secondary"><h5 id="iTitle" class="modal-title fw-bold"></h5><button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
-  <div class="modal-body" id="iBody"></div>
-</div></div></div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const store={get(k,d){try{const v=localStorage.getItem('6x_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('6x_'+k,JSON.stringify(v))}catch(e){}}};
-let bal=store.get('bal',1000),wag=store.get('wag',0),lastBet=10,cur=null;
-const money=n=>'₱'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function setBal(n){bal=Math.max(0,Math.round(n*100)/100);store.set('bal',bal);const b=$('#bal');b.textContent=money(bal);b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
-function vip(){const p=Math.min(wag/10000*100,100);$('#vipBar').style.width=Math.max(p,2)+'%';$('#vipPct').textContent=p.toFixed(2)+'%'}
-function toast(m,t=''){const d=document.createElement('div');d.className='tst '+t;d.textContent=m;$('#toasts').append(d);setTimeout(()=>d.remove(),3000)}
-function takeBet(){const el=$('#bet');const v=Math.floor(parseFloat(el.value)*100)/100;
-  if(!(v>0)){toast('Enter a bet above 0','bad');return 0}
-  if(v>bal){toast(bal<1?'Out of credits. Open your wallet for a bonus.':'Not enough credits','bad');return 0}
-  lastBet=v;setBal(bal-v);wag+=v;store.set('wag',wag);vip();return v}
-const lock=on=>{const b=$('#bet');if(b)b.disabled=on};
-const res=(t,c='')=>{const r=$('#res');if(r){r.textContent=t;r.className='res '+c}};
-const pay=a=>{if(a>0){setBal(bal+a);toast('+'+money(a),'win')}};
-const card=()=>({r:'A23456789TJQK'[Math.random()*13|0],s:'♠♥♦♣'[Math.random()*4|0]});
-const cardEl=(c,hide)=>hide?'<div class="pc back"></div>':`<div class="pc ${'♥♦'.includes(c.s)?'red':''}">${c.r==='T'?'10':c.r}${c.s}</div>`;
-const betBar=()=>`<div class="mb-3"><label class="form-label small text-secondary">Bet amount (demo credits)</label><div class="input-group"><input id="bet" type="number" min="1" step="1" value="${lastBet}" class="form-control inp"><button class="btn btn-alt" data-b="half">½</button><button class="btn btn-alt" data-b="dbl">2×</button><button class="btn btn-alt" data-b="max">Max</button></div></div>`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const i=$('#bet');if(!i||i.disabled)return;const v=parseFloat(i.value)||0;
-  i.value=b.dataset.b==='half'?Math.max(1,Math.floor(v/2*100)/100):b.dataset.b==='dbl'?Math.min(Math.floor(bal*100)/100,v*2):Math.floor(bal*100)/100});
-
-/* ---------- BLACKJACK ---------- */
-const cv=c=>c.r==='A'?11:'TJQK'.includes(c.r)?10:+c.r;
-const tot=h=>{let t=h.reduce((a,c)=>a+cv(c),0),a=h.filter(c=>c.r==='A').length;while(t>21&&a--)t-=10;return t};
-const G={};
-G.blackjack={name:'Blackjack',
-html:()=>betBar()+`<div class="stage"><div class="lbl">Dealer <b id="dT"></b></div><div id="dH" class="hand"></div><div class="lbl mt-3">You <b id="pT"></b></div><div id="pH" class="hand"></div><div id="res" class="res"></div></div><div class="d-flex gap-2 mt-3"><button id="deal" class="btn btn-go flex-fill">Deal</button><button id="hit" class="btn btn-alt flex-fill" disabled>Hit</button><button id="stand" class="btn btn-alt flex-fill" disabled>Stand</button></div>`,
-init(){let P=[],D=[],bet=0,live=false;
-  const show=()=>{$('#dH').innerHTML=D.map((c,i)=>cardEl(c,live&&i===1)).join('');$('#pH').innerHTML=P.map(c=>cardEl(c)).join('');$('#dT').textContent=D.length?(live?cv(D[0]):tot(D)):'';$('#pT').textContent=P.length?tot(P):''};
-  const end=(m,msg)=>{live=false;pay(bet*m);res(msg,m>1?'win':m===1?'push':'lose');show();$('#deal').disabled=false;$('#hit').disabled=$('#stand').disabled=true;lock(false)};
-  $('#deal').onclick=()=>{bet=takeBet();if(!bet)return;P=[card(),card()];D=[card(),card()];live=true;res('');lock(true);$('#deal').disabled=true;
-    if(tot(P)===21)tot(D)===21?end(1,'Push: both have blackjack'):end(2.5,'Blackjack! Pays 3:2');
-    else{$('#hit').disabled=$('#stand').disabled=false;show()}};
-  $('#hit').onclick=()=>{P.push(card());show();if(tot(P)>21)end(0,'Bust. You lose')};
-  $('#stand').onclick=()=>{live=false;while(tot(D)<17)D.push(card());const p=tot(P),d=tot(D);d>21||p>d?end(2,'You win!'):p===d?end(1,'Push'):end(0,'Dealer wins')};
-  this.stop=()=>{if(live){live=false;end(0,'')}}}};
-
-/* ---------- BACCARAT ---------- */
-const bv=c=>'TJQK'.includes(c.r)?0:c.r==='A'?1:+c.r,bt=h=>h.reduce((a,c)=>a+bv(c),0)%10;
-G.baccarat={name:'Baccarat',
-html:()=>betBar()+`<div class="stage"><div class="lbl">Player <b id="pT"></b></div><div id="pH" class="hand"></div><div class="lbl mt-3">Banker <b id="bT"></b></div><div id="bH" class="hand"></div><div id="res" class="res"></div></div><div class="row g-2 mt-3"><div class="col-4"><button class="btn btn-alt w-100" data-s="P">Player<br><small>2×</small></button></div><div class="col-4"><button class="btn btn-alt w-100" data-s="T">Tie<br><small>9×</small></button></div><div class="col-4"><button class="btn btn-alt w-100" data-s="B">Banker<br><small>1.95×</small></button></div></div>`,
-init(){let T=[],pend=null;
-  const busy=on=>{lock(on);$$('[data-s]').forEach(b=>b.disabled=on)};
-  const play=s=>{const bet=takeBet();if(!bet)return;busy(true);
-    const P=[card(),card()],B=[card(),card()];let p3=null;
-    if(bt(P)<8&&bt(B)<8){if(bt(P)<=5){p3=card();P.push(p3)}
-      const b=bt(B),v=p3?bv(p3):-1;
-      const dr=!p3?b<=5:b<=2||(b===3&&v!==8)||(b===4&&v>=2&&v<=7)||(b===5&&v>=4&&v<=7)||(b===6&&(v===6||v===7));
-      if(dr)B.push(card())}
-    const pt=bt(P),bb=bt(B),w=pt>bb?'P':bb>pt?'B':'T',m=s===w?{P:2,B:1.95,T:9}[s]:(w==='T'?1:0);
-    const names={P:'Player',B:'Banker',T:'Tie'};
-    pend=()=>{pend=null;pay(bet*m);res(`${names[w]} wins ${pt}–${bb}. ${m>1?'You win!':m===1?'Bet returned (tie)':'You lose'}`,m>1?'win':m===1?'push':'lose');busy(false)};
-    [[1,0],[1,1],[2,1],[2,2],[3,2],[3,3]].forEach(([a,b],i)=>T.push(setTimeout(()=>{const x=P.slice(0,a),y=B.slice(0,b);
-      $('#pH').innerHTML=x.map(c=>cardEl(c)).join('');$('#bH').innerHTML=y.map(c=>cardEl(c)).join('');$('#pT').textContent=x.length?bt(x):'';$('#bT').textContent=y.length?bt(y):''},i*450)));
-    T.push(setTimeout(()=>pend&&pend(),6*450))};
-  $$('[data-s]').forEach(b=>b.onclick=()=>play(b.dataset.s));
-  this.stop=()=>{T.forEach(clearTimeout);pend&&pend()}}};
-
-/* ---------- ROULETTE ---------- */
-const RED=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
-G.roulette={name:'Roulette',
-html:()=>betBar()+`<div class="stage text-center"><div id="ball" class="ball g">?</div><div id="hist" class="chips justify-content-center mt-3"></div><div id="res" class="res"></div></div><div class="row g-2 mt-3">${[['red','Red'],['black','Black'],['odd','Odd'],['even','Even'],['low','1–18'],['high','19–36']].map(([k,l])=>`<div class="col-4"><button class="btn btn-alt w-100" data-r="${k}">${l}<br><small>2×</small></button></div>`).join('')}</div><div class="input-group mt-2"><input id="num" type="number" min="0" max="36" value="7" class="form-control inp"><button class="btn btn-go" data-r="num">Bet number · 36×</button></div>`,
-init(){let tm=0,pend=null,hist=[];
-  const show=n=>{const b=$('#ball');b.textContent=n;b.className='ball '+(n===0?'g':RED.includes(n)?'r':'b')};
-  const busy=on=>{lock(on);$$('[data-r]').forEach(b=>b.disabled=on)};
-  const spin=kind=>{let k=-1;if(kind==='num'){k=+$('#num').value;if(!Number.isInteger(k)||k<0||k>36){toast('Pick a number from 0 to 36','bad');return}}
-    const bet=takeBet();if(!bet)return;busy(true);res('');
-    const win=Math.floor(Math.random()*37),mult=kind==='num'?36:2;
-    const T={red:n=>RED.includes(n),black:n=>n>0&&!RED.includes(n),odd:n=>n>0&&n%2===1,even:n=>n>0&&n%2===0,low:n=>n>=1&&n<=18,high:n=>n>=19,num:n=>n===k};
-    pend=()=>{pend=null;show(win);const w=T[kind](win);pay(w?bet*mult:0);res(w?`${win}: you win ${money(bet*mult)}!`:`${win}: no luck`,w?'win':'lose');
-      hist.unshift(win);hist=hist.slice(0,10);$('#hist').innerHTML=hist.map(n=>`<span class="chip" style="background:${n===0?'#16a34a':RED.includes(n)?'#e11d48':'#444;color:#fff'}">${n}</span>`).join('');busy(false)};
-    const step=i=>{if(i<22){show(Math.floor(Math.random()*37));tm=setTimeout(()=>step(i+1),50+i*9)}else pend&&pend()};step(0)};
-  $$('[data-r]').forEach(b=>b.onclick=()=>spin(b.dataset.r));
-  this.stop=()=>{clearTimeout(tm);pend&&pend()}}};
-
-/* ---------- PLINKO ---------- */
-G.plinko={name:'Plinko',
-html:()=>betBar()+`<div class="stage p-2"><canvas id="cv" width="560" height="400" style="width:100%;display:block"></canvas></div><div id="hist" class="chips mt-2"></div><button id="drop" class="btn btn-go w-100 mt-3">Drop ball</button>`,
-init(){const c=$('#cv').getContext('2d'),W=560,sp=38,top=30,rh=26,SEG=120;
-  const M=[10,3,1.6,1.4,1.1,1,.5,1,1.1,1.4,1.6,3,10],col=m=>m>=3?'#ff3b5c':m>=1.4?'#ff9f1a':m>=1?'#ffd23f':'#7a8ba6';
-  let balls=[],flash={},raf=0,hist=[];
-  const settle=b=>{if(b.done)return;b.done=1;pay(b.bet*M[b.k]);hist.unshift(M[b.k]);hist=hist.slice(0,8);const h=$('#hist');if(h)h.innerHTML=hist.map(m=>`<span class="chip" style="background:${col(m)}">${m}×</span>`).join('')};
-  const loop=ts=>{c.clearRect(0,0,W,400);c.fillStyle='#cbd5e1';
-    for(let r=0;r<12;r++)for(let j=0;j<=r;j++){c.beginPath();c.arc(W/2+(2*j-r)*sp/2,top+r*rh,3.5,0,7);c.fill()}
-    c.textAlign='center';c.font='bold 11px system-ui';
-    M.forEach((m,k)=>{const x=W/2+(k-6)*sp,f=flash[k]>ts;c.fillStyle=f?'#fff':col(m);c.fillRect(x-sp/2+2,top+12*rh+4,sp-4,26);c.fillStyle='#111';c.fillText(m,x,top+12*rh+21)});
-    balls=balls.filter(b=>{const e=Math.max(0,(ts-b.t0)/SEG);if(e>=13){settle(b);flash[b.k]=ts+450;return false}
-      const s=e|0,f=e-s,a=b.p[s],q=b.p[s+1];c.fillStyle='#ff3b5c';c.beginPath();c.arc(a[0]+(q[0]-a[0])*f,a[1]+(q[1]-a[1])*f*f,7,0,7);c.fill();return true});
-    raf=requestAnimationFrame(loop)};
-  $('#drop').onclick=()=>{if(balls.length>=15)return;const bet=takeBet();if(!bet)return;let k=0;const p=[[W/2,top-9]];
-    for(let i=1;i<=12;i++){k+=Math.random()<.5?1:0;p.push([W/2+(2*k-i)*sp/2,top+i*rh-9])}
-    p.push([W/2+(k-6)*sp,top+12*rh+17]);balls.push({p,k,bet,t0:performance.now()})};
-  raf=requestAnimationFrame(loop);
-  this.stop=()=>{cancelAnimationFrame(raf);balls.forEach(settle)}}};
-
-/* ---------- AIRPLANE CRASH ---------- */
-const chist=[];
-G.crash={name:'Airplane Crash',
-html:()=>betBar()+`<div class="stage sky" id="sky"><div id="hist" class="chips" style="position:absolute;top:8px;left:8px"></div><div id="mult" class="big">1.00×</div><div id="plane" class="plane">✈️</div></div><div id="res" class="res"></div><div class="input-group"><span class="input-group-text inp">Auto cash out</span><input id="auto" type="number" min="1.01" step="0.01" placeholder="off" class="form-control inp"></div><button id="go" class="btn btn-go w-100 mt-3">Take off</button>`,
-init(){let run=false,bet=0,cp=1,t0=0,m=1,raf=0;
-  const chips=()=>{$('#hist').innerHTML=chist.map(v=>`<span class="chip" style="background:${v>=2?'#00e701':'#ff4d6d'}">${v.toFixed(2)}×</span>`).join('')};
-  const place=()=>{const p=Math.min(Math.log(m)/Math.log(30),1),pl=$('#plane');pl.style.left=(4+p*76)+'%';pl.style.bottom=(6+p*62)+'%';pl.style.transform=`rotate(${-8-p*22}deg)`;$('#mult').textContent=m.toFixed(2)+'×'};
-  const end=()=>{run=false;cancelAnimationFrame(raf);lock(false);$('#go').textContent='Take off'};
-  const cash=()=>{if(!run)return;m=Math.floor(m*100)/100;const a=bet*m;end();pay(a);res(`Cashed out at ${m.toFixed(2)}× · ${money(a)}`,'win');place()};
-  const frame=()=>{m=Math.exp(.09*(performance.now()-t0)/1000);const a=parseFloat($('#auto').value);
-    if(m>=cp){m=cp;place();end();$('#plane').textContent='💥';$('#sky').classList.add('crashed');chist.unshift(cp);chist.length=Math.min(chist.length,8);chips();res(`Crashed at ${cp.toFixed(2)}×. You lose`,'lose');return}
-    if(a>=1.01&&m>=a){m=a;cash();return}
-    place();raf=requestAnimationFrame(frame)};
-  $('#go').onclick=()=>{if(run){cash();return}bet=takeBet();if(!bet)return;
-    cp=Math.min(1000,Math.max(1,Math.floor(99/(1-Math.random()))/100));m=1;run=true;lock(true);
-    $('#plane').textContent='✈️';$('#sky').classList.remove('crashed');res('');$('#go').textContent='Cash out';t0=performance.now();raf=requestAnimationFrame(frame)};
-  chips();place();this.stop=()=>{if(run)cash();cancelAnimationFrame(raf)}}};
-
-/* ---------- CHICKEN CROSSING ---------- */
-G.chicken={name:'Chicken Crossing',
-html:()=>betBar()+`<div class="mb-3"><select id="dif" class="form-select inp"><option value=".9">Easy (90% safe per lane)</option><option value=".8" selected>Medium (80%)</option><option value=".65">Hard (65%)</option></select></div><div class="stage"><div id="road" class="road"></div><div id="res" class="res"></div></div><div class="d-flex gap-2 mt-3"><button id="start" class="btn btn-go flex-fill">Start</button><button id="step" class="btn btn-alt flex-fill" disabled>Cross lane</button><button id="cash" class="btn btn-alt flex-fill" disabled>Cash out</button></div>`,
-init(){let n=0,live=false,dead=false,bet=0,p=.8;const L=10,mult=k=>.97/Math.pow(p,k);
-  const draw=()=>{let h='';for(let i=0;i<=L;i++){let cl='lane',t=i?mult(i).toFixed(2)+'×':'START';
-    if(i<n)cl+=' done';if(i===n){cl+=dead?' done':' here';if(!dead)t='🐔'}
-    if(dead&&i===n+1){cl+=' hit';t='🚗💥'}if(live&&i===n+1)cl+=' next';h+=`<div class="${cl}">${t}</div>`}
-    const r=$('#road');r.innerHTML=h;const e=r.querySelector('.here,.hit');if(e)r.scrollLeft=e.offsetLeft-r.clientWidth/2};
-  const done=()=>{lock(false);$('#dif').disabled=false;$('#start').disabled=false;$('#step').disabled=$('#cash').disabled=true};
-  const cash=()=>{if(!live||n<1)return;live=false;const a=bet*mult(n);pay(a);res(`Made it across ${n} lane${n>1?'s':''}: ${mult(n).toFixed(2)}× · ${money(a)}`,'win');draw();done()};
-  $('#dif').onchange=()=>{p=+$('#dif').value;draw()};
-  $('#start').onclick=()=>{bet=takeBet();if(!bet)return;p=+$('#dif').value;n=0;live=true;dead=false;lock(true);$('#dif').disabled=true;$('#start').disabled=true;$('#step').disabled=false;$('#cash').disabled=true;res('Ready. Cross the first lane!');draw()};
-  $('#step').onclick=()=>{if(!live)return;
-    if(Math.random()<p){n++;$('#cash').disabled=false;if(n===L){cash();return}res(`${mult(n).toFixed(2)}×. Keep going?`);draw()}
-    else{dead=true;live=false;draw();res('Splat! A car got you','lose');done()}};
-  $('#cash').onclick=cash;draw();this.stop=()=>{if(live)cash()}}};
-
-/* ---------- MINES ---------- */
-G.mines={name:'Mines',
-html:()=>betBar()+`<div class="mb-3"><label class="form-label small text-secondary">Mines</label><select id="mn" class="form-select inp">${[1,3,5,10,20].map(n=>`<option ${n===3?'selected':''}>${n}</option>`).join('')}</select></div><div class="stage"><div id="grid" class="grid5"></div><div id="res" class="res"></div></div><div class="d-flex gap-2 mt-3"><button id="start" class="btn btn-go flex-fill">Start</button><button id="cash" class="btn btn-alt flex-fill" disabled>Cash out</button></div>`,
-init(){let live=false,bet=0,M=new Set(),O=new Set(),m=3;const grid=$('#grid');
-  const mult=k=>{let r=.97;for(let i=0;i<k;i++)r*=(25-i)/(25-m-i);return r};
-  const reset=()=>{grid.innerHTML=Array.from({length:25},(_,i)=>`<button class="tile" data-i="${i}" ${live?'':'disabled'}></button>`).join('')};
-  const upd=()=>res(O.size?`Now ${mult(O.size).toFixed(2)}× · next ${mult(O.size+1).toFixed(2)}×`:`First gem pays ${mult(1).toFixed(2)}×`);
-  const showAll=hit=>$$('.tile').forEach(t=>{const i=+t.dataset.i;t.disabled=true;if(M.has(i)){t.textContent='💣';t.classList.add(i===hit?'boom':'mine')}else if(!O.has(i)){t.textContent='💎';t.classList.add('dim')}});
-  const done=()=>{live=false;lock(false);$('#mn').disabled=false;$('#start').disabled=false;$('#cash').disabled=true};
-  const cash=()=>{if(!live||!O.size)return;const a=bet*mult(O.size);pay(a);res(`Cashed out ${mult(O.size).toFixed(2)}× · ${money(a)}`,'win');showAll(-1);done()};
-  $('#start').onclick=()=>{bet=takeBet();if(!bet)return;m=+$('#mn').value;M=new Set();while(M.size<m)M.add(Math.random()*25|0);O=new Set();live=true;lock(true);$('#mn').disabled=true;$('#start').disabled=true;$('#cash').disabled=true;reset();upd()};
-  grid.onclick=e=>{const t=e.target.closest('.tile');if(!t||!live)return;const i=+t.dataset.i;
-    if(M.has(i)){showAll(i);res('Boom! You hit a mine','lose');done()}
-    else{O.add(i);t.textContent='💎';t.classList.add('gem');t.disabled=true;$('#cash').disabled=false;O.size===25-m?cash():upd()}};
-  $('#cash').onclick=cash;reset();this.stop=()=>{if(live&&O.size)cash()}}};
-
-/* ---------- HIGHER OR LOWER ---------- */
-G.hilo={name:'Higher or Lower',
-html:()=>betBar()+`<div class="stage text-center"><div id="hand" class="hand justify-content-center"></div><div id="res" class="res">Press Start to draw a card</div></div><div class="row g-2 mt-3"><div class="col-6"><button id="hi" class="btn btn-alt w-100" disabled>Higher</button></div><div class="col-6"><button id="lo" class="btn btn-alt w-100" disabled>Lower</button></div></div><div class="d-flex gap-2 mt-2"><button id="start" class="btn btn-go flex-fill">Start</button><button id="cash" class="btn btn-alt flex-fill" disabled>Cash out</button></div>`,
-init(){let live=false,bet=0,cur=null,prev=null,mu=1;
-  const rk=c=>'..23456789TJQKA'.indexOf(c.r),pH=()=>(14-rk(cur))/13,pL=()=>(rk(cur)-2)/13;
-  const show=()=>{$('#hand').innerHTML=(prev?cardEl(prev).replace('class="pc','class="pc dim'):'')+(cur?cardEl(cur):'')};
-  const btns=()=>{const h=live?pH():0,l=live?pL():0;$('#hi').disabled=h<=0;$('#lo').disabled=l<=0;
-    $('#hi').innerHTML=h>0?`Higher<br><small>${(.97/h).toFixed(2)}× · ${Math.round(h*100)}%</small>`:'Higher';
-    $('#lo').innerHTML=l>0?`Lower<br><small>${(.97/l).toFixed(2)}× · ${Math.round(l*100)}%</small>`:'Lower'};
-  const end=()=>{live=false;lock(false);$('#start').disabled=false;$('#cash').disabled=true;btns()};
-  const cash=()=>{if(!live||mu<=1)return;const a=bet*mu;pay(a);res(`Cashed out ${mu.toFixed(2)}× · ${money(a)}`,'win');end()};
-  const g=up=>{const p=up?pH():pL(),nx=card(),a=rk(cur),b=rk(nx),ok=up?b>a:b<a;prev=cur;cur=nx;show();
-    if(ok){mu*=.97/p;res(`Correct! ${mu.toFixed(2)}×`,'win');$('#cash').disabled=false;btns()}
-    else{res('Wrong (a tie also loses). You lose','lose');end()}};
-  $('#start').onclick=()=>{bet=takeBet();if(!bet)return;cur=card();prev=null;mu=1;live=true;lock(true);$('#start').disabled=true;$('#cash').disabled=true;res('Higher or lower?');show();btns()};
-  $('#hi').onclick=()=>g(true);$('#lo').onclick=()=>g(false);$('#cash').onclick=cash;
-  this.stop=()=>{if(live&&mu>1)cash()}}};
-
-/* ---------- LOBBY ---------- */
-const TILES=[['blackjack','🃏','Blackjack','linear-gradient(160deg,#f3c15a,#a8680c)',868],['baccarat','🎴','Baccarat','linear-gradient(160deg,#8b5cf6,#3b1a7a)',412],['roulette','🎡','Roulette','linear-gradient(160deg,#ef4444,#6b0f1a)',1020],['plinko','🎯','Plinko','linear-gradient(160deg,#fbbf24,#ea580c)',918],['crash','✈️','Airplane Crash','linear-gradient(160deg,#38bdf8,#1e3a8a)',1530],['chicken','🐔','Chicken Crossing','linear-gradient(160deg,#facc15,#2563eb)',213],['mines','💣','Mines','linear-gradient(160deg,#4ade80,#166534)',1462],['hilo','↕️','Higher or Lower','linear-gradient(160deg,#f472b6,#9d174d)',377]];
-$('#games').innerHTML=TILES.map(([id,ic,nm,bg,n])=>`<div class="col-6 col-md-4 col-lg-3" data-name="${nm.toLowerCase()}"><a href="#" class="game" style="background:${bg}" data-game="${id}"><span class="ic">${ic}</span>${nm}<small>6XBET ORIGINALS</small></a><div class="playing" data-n="${n}">${n.toLocaleString()} playing</div></div>`).join('');
-const gameM=new bootstrap.Modal($('#gameModal')),infoM=new bootstrap.Modal($('#infoModal'));
-function openGame(id){cur=G[id];$('#gTitle').textContent=cur.name;$('#gBody').innerHTML=cur.html();cur.init();gameM.show()}
-$('#gameModal').addEventListener('hidden.bs.modal',()=>{if(cur&&cur.stop)cur.stop();cur=null;$('#gBody').innerHTML=''});
-function info(t,h){$('#iTitle').textContent=t;$('#iBody').innerHTML=h;infoM.show()}
-function claim(){const d=new Date().toDateString();if(store.get('claim','')===d)return toast('Daily bonus already claimed','bad');store.set('claim',d);setBal(bal+500);toast('+₱500 daily bonus','win')}
-function resetAll(){setBal(1000);wag=0;store.set('wag',0);vip();toast('Balance reset to ₱1,000')}
-const bar=(l,t)=>`<div class="mb-3"><div class="d-flex justify-content-between small"><span>${l}</span><span>${Math.min(100,wag/t*100).toFixed(0)}%</span></div><div class="progress" style="height:8px;background:var(--panel2)"><div class="progress-bar bg-success" style="width:${Math.min(100,wag/t*100)}%"></div></div></div>`;
-const soon=t=>[t,'<p class="mb-0">This page is coming soon. Try a casino game in the meantime!</p>'];
-const INFO={
-  about:()=>['About 6xbEt','<p>6xbEt is a Bootstrap 5 class project: a casino-style site that runs on <b>demo credits only</b>. No real money is ever used or won.</p>'],
-  contact:()=>['Contact us',`<form onsubmit="event.preventDefault();toast('Message sent. Thanks!','win');infoM.hide()"><input class="form-control inp mb-2" placeholder="Name" required><input type="email" class="form-control inp mb-2" placeholder="Email" required><textarea class="form-control inp mb-3" rows="3" placeholder="Message" required></textarea><button class="btn btn-go w-100">Send message</button></form>`],
-  sports:()=>soon('Sports'),
-  promos:()=>['Promotions','<p>Claim your free demo credits once a day.</p><button class="btn btn-go w-100" onclick="claim()">Claim ₱500 daily bonus</button>'],
-  challenges:()=>['Challenges',`<p class="text-secondary">Wagered so far: <b class="text-white">${money(wag)}</b></p>${bar('Wager ₱1,000',1000)}${bar('Wager ₱5,000',5000)}${bar('Wager ₱10,000 (reach Bronze)',10000)}`],
-  vip:()=>['VIP Club',`<p>Wager ${money(10000)} in total to reach <b>Bronze</b>.</p>${bar('Progress to Bronze',10000)}`],
-  affiliate:()=>soon('Affiliate'),sponsors:()=>soon('Sponsorships'),blog:()=>soon('Blog'),forum:()=>soon('Forum'),
-  rg:()=>['Responsible Gambling','<p class="mb-0">Everything here uses fake credits, so nothing can be won or lost for real. Real gambling can be addictive. If you ever gamble for money, set limits and take breaks.</p>'],
-  wallet:()=>['Wallet',`<h3 class="fw-bold">${money(bal)}</h3><p class="text-secondary">Demo credits only.</p><div class="d-grid gap-2"><button class="btn btn-go" onclick="claim();infoM.hide()">Claim ₱500 daily bonus</button><button class="btn btn-alt" onclick="resetAll();infoM.hide()">Reset to ₱1,000</button></div>`]
-};
-function go(k){if(k==='home')return scrollTo({top:0,behavior:'smooth'});if(k==='casino')return $('#gh').scrollIntoView({behavior:'smooth'});const [t,h]=INFO[k]();info(t,h)}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-go],[data-game]');if(!a)return;e.preventDefault();a.dataset.game?openGame(a.dataset.game):go(a.dataset.go)});
-$('#q').oninput=e=>{const v=e.target.value.toLowerCase();$$('#games [data-name]').forEach(c=>c.style.display=c.dataset.name.includes(v)?'':'none')};
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#q').focus()}});
-setInterval(()=>$$('[data-n]').forEach(e=>{let v=Math.max(50,+e.dataset.n+Math.round((Math.random()-.5)*30));e.dataset.n=v;e.textContent=v.toLocaleString()+' '+(e.dataset.w||'playing')}),2500);
-setBal(bal);vip();
-</script>
-<script>
-/* Bet history for 6xbEt. Runs after the main script. */
-(() => {
-  let log = store.get('history', []);   // newest first
-  let open = [];                        // bets still being played
-  let bonus = false;                    // true while credits are not winnings
-
-  function record(r) {
-    log.unshift({ g: r.game, b: r.bet, p: r.paid, t: Date.now() });
-    log = log.slice(0, 500);
-    store.set('history', log);
-  }
-  const finishAll = () => open.splice(0).forEach(record);
-
-  // A bet is placed
-  const baseTakeBet = takeBet;
-  takeBet = function () {
-    const bet = baseTakeBet();
-    if (bet) open.push({ game: cur.name, bet, paid: 0 });
-    return bet;
-  };
-
-  // A payout arrives
-  const baseSetBal = setBal;
-  setBal = function (n) {
-    const before = bal;
-    baseSetBal(n);
-    const gain = Math.round((bal - before) * 100) / 100;
-    if (bonus || gain <= 0 || !open.length) return;
-    open[0].paid += gain;
-    // Plinko has several balls at once; they land in the order they were dropped
-    if (open[0].game === 'Plinko') record(open.shift());
-  };
-
-  // Daily bonus and reset are not winnings
-  const skip = fn => () => { bonus = true; try { return fn(); } finally { bonus = false; } };
-  claim = skip(claim);
-  resetAll = skip(resetAll);
-
-  // Other games: the round is over when the bet box unlocks
-  new MutationObserver(changes => {
-    if (changes.some(c => c.target.id === 'bet' && !c.target.disabled)) finishAll();
-  }).observe($('#gBody'), { subtree: true, attributes: true, attributeFilter: ['disabled'] });
-
-  // Closing a game ends whatever is left (runs after the game's own stop())
-  $('#gameModal').addEventListener('hidden.bs.modal', finishAll);
-
-  const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + money(Math.abs(n));
-  const color = n => n > 0 ? 'var(--go)' : n < 0 ? '#ff4d6d' : '#ffd23f';
-
-  function view() {
-    const nets = log.map(r => Math.round((r.p - r.b) * 100) / 100);
-    const total = nets.reduce((a, n) => a + n, 0);
-    const stat = (label, value, c = '#fff') =>
-      `<div class="col-4"><div class="stage text-center p-2"><div class="small text-secondary">${label}</div><b style="color:${c}">${value}</b></div></div>`;
-    const rows = log.map((r, i) => `<tr>
-      <td>${r.g}<br><small class="text-secondary">${new Date(r.t).toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</small></td>
-      <td class="text-end">${money(r.b)}</td>
-      <td class="text-end">${money(r.p)}</td>
-      <td class="text-end fw-bold" style="color:${color(nets[i])}">${signed(nets[i])}</td></tr>`).join('');
-    return `<div class="row g-2 mb-3">
-        ${stat('Wins', nets.filter(n => n > 0).length, 'var(--go)')}
-        ${stat('Losses', nets.filter(n => n < 0).length, '#ff4d6d')}
-        ${stat('Net', signed(Math.round(total * 100) / 100), color(Math.round(total * 100)))}
-      </div>` + (log.length
-      ? `<div class="table-responsive" style="max-height:45vh"><table class="table table-dark table-sm align-middle">
-           <thead><tr><th>Game</th><th class="text-end">Bet</th><th class="text-end">Payout</th><th class="text-end">Net</th></tr></thead>
-           <tbody>${rows}</tbody></table></div>
-         <button class="btn btn-alt w-100" id="clearHist">Clear history</button>`
-      : '<p class="text-secondary text-center mb-0">No bets yet. Play a game to start your history.</p>');
-  }
-
-  INFO.history = () => ['Bet History', view()];
-
-  $('#iBody').addEventListener('click', e => {
-    if (e.target.id !== 'clearHist' || !confirm('Clear all bet history?')) return;
-    log = [];
-    store.set('history', log);
-    $('#iBody').innerHTML = view();
-  });
-
-  // Navbar link (also shows in the mobile menu)
-  $('#navMenu .navbar-nav').insertAdjacentHTML('beforeend',
-    '<li class="nav-item"><a class="nav-link" href="#" data-go="history">History</a></li>');
-})();
-</script>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/sports.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
