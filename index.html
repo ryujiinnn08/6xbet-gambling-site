@@ -43,6 +43,10 @@ h2.sec{font-size:1.3rem;font-weight:700;margin:1.75rem 0 .75rem}
 .playing{color:var(--muted);font-size:.9rem;margin-top:.4rem}
 .playing::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--go);margin-right:.4rem}
 footer{background:var(--panel);border-top:1px solid var(--line);color:var(--muted)}
+.rg-card{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.25rem;height:100%;transition:.2s}
+.rg-card:hover{transform:translateY(-4px);border-color:var(--go);box-shadow:0 10px 30px #0008}
+.rg-card .ic{font-size:2rem;margin-bottom:.5rem}
+.rg-card p{color:var(--muted);margin-bottom:0}
 /* modal + games */
 .modal-content{background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:1rem}
 .stage{background:var(--bg);border:1px solid var(--line);border-radius:1rem;padding:1rem}
@@ -146,12 +150,26 @@ footer{background:var(--panel);border-top:1px solid var(--line);color:var(--mute
       <!-- 7. Game cards -->
       <h2 class="sec" id="gh">Casino Games &rsaquo;</h2>
       <div class="row g-3" id="games"></div>
+            <!-- PLAY RESPONSIBLY (added by Tania) -->
+      <h2 class="sec" id="rg-section">Play Responsibly &rsaquo;</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="rg-card"><div class="ic">💰</div><h5 class="fw-bold">Deposit Limits</h5><p>Set how much you can deposit.</p></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="rg-card"><div class="ic">⏱️</div><h5 class="fw-bold">Session Timers</h5><p>Get reminders when you play too long.</p></div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="rg-card"><div class="ic">🛑</div><h5 class="fw-bold">Self-Exclusion</h5><p>Take a break whenever you need to.</p></div>
+        </div>
+      </div>
+      <button class="btn btn-alt mt-3" data-go="rg">Learn more about responsible gambling</button>
     </main>
   </div>
 </div>
 
 <!-- 9. Footer -->
-<footer class="text-center py-3"><small>&copy; 2026 Team ICARUS &middot; Demo credits only. No real money.</small></footer>
+<footer class="text-center py-3"><small>&copy; 2026 Team 6xBet &middot; Demo credits only. No real money.</small></footer>
 
 <div class="modal fade" id="gameModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
   <div class="modal-header border-secondary"><h5 id="gTitle" class="modal-title fw-bold"></h5><button class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
