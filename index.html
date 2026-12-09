@@ -374,5 +374,91 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
 setInterval(()=>$$('[data-n]').forEach(e=>{let v=Math.max(50,+e.dataset.n+Math.round((Math.random()-.5)*30));e.dataset.n=v;e.textContent=v.toLocaleString()+' '+(e.dataset.w||'playing')}),2500);
 setBal(bal);vip();
 </script>
+<script>
+/* Bet history for 6xbEt. Runs after the main script. */
+(() => {
+  let log = store.get('history', []);   // newest first
+  let open = [];                        // bets still being played
+  let bonus = false;                    // true while credits are not winnings
+
+  function record(r) {
+    log.unshift({ g: r.game, b: r.bet, p: r.paid, t: Date.now() });
+    log = log.slice(0, 500);
+    store.set('history', log);
+  }
+  const finishAll = () => open.splice(0).forEach(record);
+
+  // A bet is placed
+  const baseTakeBet = takeBet;
+  takeBet = function () {
+    const bet = baseTakeBet();
+    if (bet) open.push({ game: cur.name, bet, paid: 0 });
+    return bet;
+  };
+
+  // A payout arrives
+  const baseSetBal = setBal;
+  setBal = function (n) {
+    const before = bal;
+    baseSetBal(n);
+    const gain = Math.round((bal - before) * 100) / 100;
+    if (bonus || gain <= 0 || !open.length) return;
+    open[0].paid += gain;
+    // Plinko has several balls at once; they land in the order they were dropped
+    if (open[0].game === 'Plinko') record(open.shift());
+  };
+
+  // Daily bonus and reset are not winnings
+  const skip = fn => () => { bonus = true; try { return fn(); } finally { bonus = false; } };
+  claim = skip(claim);
+  resetAll = skip(resetAll);
+
+  // Other games: the round is over when the bet box unlocks
+  new MutationObserver(changes => {
+    if (changes.some(c => c.target.id === 'bet' && !c.target.disabled)) finishAll();
+  }).observe($('#gBody'), { subtree: true, attributes: true, attributeFilter: ['disabled'] });
+
+  // Closing a game ends whatever is left (runs after the game's own stop())
+  $('#gameModal').addEventListener('hidden.bs.modal', finishAll);
+
+  const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + money(Math.abs(n));
+  const color = n => n > 0 ? 'var(--go)' : n < 0 ? '#ff4d6d' : '#ffd23f';
+
+  function view() {
+    const nets = log.map(r => Math.round((r.p - r.b) * 100) / 100);
+    const total = nets.reduce((a, n) => a + n, 0);
+    const stat = (label, value, c = '#fff') =>
+      `<div class="col-4"><div class="stage text-center p-2"><div class="small text-secondary">${label}</div><b style="color:${c}">${value}</b></div></div>`;
+    const rows = log.map((r, i) => `<tr>
+      <td>${r.g}<br><small class="text-secondary">${new Date(r.t).toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</small></td>
+      <td class="text-end">${money(r.b)}</td>
+      <td class="text-end">${money(r.p)}</td>
+      <td class="text-end fw-bold" style="color:${color(nets[i])}">${signed(nets[i])}</td></tr>`).join('');
+    return `<div class="row g-2 mb-3">
+        ${stat('Wins', nets.filter(n => n > 0).length, 'var(--go)')}
+        ${stat('Losses', nets.filter(n => n < 0).length, '#ff4d6d')}
+        ${stat('Net', signed(Math.round(total * 100) / 100), color(Math.round(total * 100)))}
+      </div>` + (log.length
+      ? `<div class="table-responsive" style="max-height:45vh"><table class="table table-dark table-sm align-middle">
+           <thead><tr><th>Game</th><th class="text-end">Bet</th><th class="text-end">Payout</th><th class="text-end">Net</th></tr></thead>
+           <tbody>${rows}</tbody></table></div>
+         <button class="btn btn-alt w-100" id="clearHist">Clear history</button>`
+      : '<p class="text-secondary text-center mb-0">No bets yet. Play a game to start your history.</p>');
+  }
+
+  INFO.history = () => ['Bet History', view()];
+
+  $('#iBody').addEventListener('click', e => {
+    if (e.target.id !== 'clearHist' || !confirm('Clear all bet history?')) return;
+    log = [];
+    store.set('history', log);
+    $('#iBody').innerHTML = view();
+  });
+
+  // Navbar link (also shows in the mobile menu)
+  $('#navMenu .navbar-nav').insertAdjacentHTML('beforeend',
+    '<li class="nav-item"><a class="nav-link" href="#" data-go="history">History</a></li>');
+})();
+</script>
 </body>
 </html>
