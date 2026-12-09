@@ -1,11 +1,5 @@
-/* =========================================================
-   6xbEt Casino Mini-Games (Blackjack, Baccarat, Roulette,
-   Plinko, Crash, Chicken Crossing, Mines, Higher or Lower)
-   ========================================================= */
-
 const G = {};
 
-/* ---------- BLACKJACK ---------- */
 const cv = c => c.r === 'A' ? 11 : 'TJQK'.includes(c.r) ? 10 : +c.r;
 const tot = h => {
   let t = h.reduce((a, c) => a + cv(c), 0);
@@ -77,7 +71,6 @@ G.blackjack = {
   }
 };
 
-/* ---------- BACCARAT ---------- */
 const bv = c => 'TJQK'.includes(c.r) ? 0 : c.r === 'A' ? 1 : +c.r;
 const bt = h => h.reduce((a, c) => a + bv(c), 0) % 10;
 
@@ -134,7 +127,6 @@ G.baccarat = {
   }
 };
 
-/* ---------- ROULETTE ---------- */
 const RED = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
 
 G.roulette = {
@@ -192,7 +184,7 @@ G.roulette = {
         res(w ? `${win}: you win ${money(bet * mult)}!` : `${win}: no luck`, w ? 'win' : 'lose');
         hist.unshift(win);
         hist = hist.slice(0, 10);
-        $('#hist').innerHTML = hist.map(n => `<span class="chip" style="background:${n === 0 ? '#16a34a' : RED.includes(n) ? '#e11d48' : '#444;color:#fff'}">${n}</span>`).join('');
+        $('#hist').innerHTML = hist.map(n => `<span class="chip" style="background:${n === 0 ? '#ffc300' : RED.includes(n) ? '#d90429;color:#fff' : '#1a1a1a;color:#fff'}">${n}</span>`).join('');
         busy(false);
       };
       const step = i => {
@@ -210,7 +202,6 @@ G.roulette = {
   }
 };
 
-/* ---------- PLINKO ---------- */
 G.plinko = {
   name: 'Plinko',
   html: () => betBar() + `
@@ -220,7 +211,7 @@ G.plinko = {
   init() {
     const c = $('#cv').getContext('2d'), W = 560, sp = 38, top = 30, rh = 26, SEG = 120;
     const M = [10, 3, 1.6, 1.4, 1.1, 1, 0.5, 1, 1.1, 1.4, 1.6, 3, 10];
-    const col = m => m >= 3 ? '#ff3b5c' : m >= 1.4 ? '#ff9f1a' : m >= 1 ? '#ffd23f' : '#7a8ba6';
+    const col = m => m >= 3 ? '#ff3b5c' : m >= 1.4 ? '#ff9f1a' : m >= 1 ? '#ffd23f' : '#ffe9d6';
     let balls = [], flash = {}, raf = 0, hist = [];
     const settle = b => {
       if (b.done) return;
@@ -233,7 +224,7 @@ G.plinko = {
     };
     const loop = ts => {
       c.clearRect(0, 0, W, 400);
-      c.fillStyle = '#cbd5e1';
+      c.fillStyle = '#ffe9d6';
       for (let r = 0; r < 12; r++) {
         for (let j = 0; j <= r; j++) {
           c.beginPath();
@@ -258,7 +249,7 @@ G.plinko = {
           return false;
         }
         const s = e | 0, f = e - s, a = b.p[s], q = b.p[s + 1];
-        c.fillStyle = '#ff3b5c';
+        c.fillStyle = '#ffc300';
         c.beginPath();
         c.arc(a[0] + (q[0] - a[0]) * f, a[1] + (q[1] - a[1]) * f * f, 7, 0, 7);
         c.fill();
@@ -284,7 +275,6 @@ G.plinko = {
   }
 };
 
-/* ---------- AIRPLANE CRASH ---------- */
 const chist = [];
 G.crash = {
   name: 'Airplane Crash',
@@ -303,7 +293,7 @@ G.crash = {
   init() {
     let run = false, bet = 0, cp = 1, t0 = 0, m = 1, raf = 0;
     const chips = () => {
-      $('#hist').innerHTML = chist.map(v => `<span class="chip" style="background:${v >= 2 ? '#00e701' : '#ff4d6d'}">${v.toFixed(2)}×</span>`).join('');
+      $('#hist').innerHTML = chist.map(v => `<span class="chip" style="background:${v >= 2 ? '#ffc300' : '#ff5a6a'}">${v.toFixed(2)}×</span>`).join('');
     };
     const place = () => {
       const p = Math.min(Math.log(m) / Math.log(30), 1), pl = $('#plane');
@@ -360,7 +350,6 @@ G.crash = {
   }
 };
 
-/* ---------- CHICKEN CROSSING ---------- */
 G.chicken = {
   name: 'Chicken Crossing',
   html: () => betBar() + `
@@ -436,7 +425,6 @@ G.chicken = {
   }
 };
 
-/* ---------- MINES ---------- */
 G.mines = {
   name: 'Mines',
   html: () => betBar() + `
@@ -497,7 +485,6 @@ G.mines = {
   }
 };
 
-/* ---------- HIGHER OR LOWER ---------- */
 G.hilo = {
   name: 'Higher or Lower',
   html: () => betBar() + `

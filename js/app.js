@@ -1,7 +1,3 @@
-/* =========================================================
-   6xbEt Core Application: Wallet, Lobby, Modals & History
-   ========================================================= */
-
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -104,16 +100,15 @@ document.addEventListener('click', e => {
       : Math.floor(bal * 100) / 100;
 });
 
-/* ---------- LOBBY RENDERING ---------- */
 const TILES = [
-  ['blackjack', '🃏', 'Blackjack', 'linear-gradient(160deg,#f3c15a,#a8680c)', 868],
-  ['baccarat', '🎴', 'Baccarat', 'linear-gradient(160deg,#8b5cf6,#3b1a7a)', 412],
-  ['roulette', '🎡', 'Roulette', 'linear-gradient(160deg,#ef4444,#6b0f1a)', 1020],
-  ['plinko', '🎯', 'Plinko', 'linear-gradient(160deg,#fbbf24,#ea580c)', 918],
-  ['crash', '✈️', 'Airplane Crash', 'linear-gradient(160deg,#38bdf8,#1e3a8a)', 1530],
-  ['chicken', '🐔', 'Chicken Crossing', 'linear-gradient(160deg,#facc15,#2563eb)', 213],
-  ['mines', '💣', 'Mines', 'linear-gradient(160deg,#4ade80,#166534)', 1462],
-  ['hilo', '↕️', 'Higher or Lower', 'linear-gradient(160deg,#f472b6,#9d174d)', 377]
+  ['blackjack', '🃏', 'Blackjack', 'linear-gradient(160deg,#ff9f1c,#b91c1c)', 868],
+  ['baccarat', '🎴', 'Baccarat', 'linear-gradient(160deg,#ef4444,#7f1d1d)', 412],
+  ['roulette', '🎡', 'Roulette', 'linear-gradient(160deg,#dc2626,#450a0a)', 1020],
+  ['plinko', '🎯', 'Plinko', 'linear-gradient(160deg,#ffb703,#e85d04)', 918],
+  ['crash', '✈️', 'Airplane Crash', 'linear-gradient(160deg,#fb923c,#9a3412)', 1530],
+  ['chicken', '🐔', 'Chicken Crossing', 'linear-gradient(160deg,#facc15,#ea580c)', 213],
+  ['mines', '💣', 'Mines', 'linear-gradient(160deg,#f97316,#7c2d12)', 1462],
+  ['hilo', '↕️', 'Higher or Lower', 'linear-gradient(160deg,#ff6b35,#a4161a)', 377]
 ];
 
 $('#games').innerHTML = TILES.map(([id, ic, nm, bg, n]) => `
@@ -220,7 +215,6 @@ setInterval(() => $$('[data-n]').forEach(e => {
   e.textContent = v.toLocaleString() + ' ' + (e.dataset.w || 'playing');
 }), 2500);
 
-/* ---------- BET HISTORY MODULE ---------- */
 let recordSportsBet = null;
 
 (() => {
@@ -267,7 +261,7 @@ let recordSportsBet = null;
   $('#gameModal').addEventListener('hidden.bs.modal', finishAll);
 
   const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + money(Math.abs(n));
-  const color = n => n > 0 ? 'var(--go)' : n < 0 ? '#ff4d6d' : '#ffd23f';
+  const color = n => n > 0 ? 'var(--go)' : n < 0 ? '#ff5a6a' : '#fff';
 
   function view() {
     const nets = log.map(r => Math.round((r.p - r.b) * 100) / 100);
@@ -281,7 +275,7 @@ let recordSportsBet = null;
       <td class="text-end fw-bold" style="color:${color(nets[i])}">${signed(nets[i])}</td></tr>`).join('');
     return `<div class="row g-2 mb-3">
         ${stat('Wins', nets.filter(n => n > 0).length, 'var(--go)')}
-        ${stat('Losses', nets.filter(n => n < 0).length, '#ff4d6d')}
+        ${stat('Losses', nets.filter(n => n < 0).length, '#ff5a6a')}
         ${stat('Net', signed(Math.round(total * 100) / 100), color(Math.round(total * 100)))}
       </div>` + (log.length
       ? `<div class="table-responsive" style="max-height:45vh"><table class="table table-dark table-sm align-middle">
@@ -304,7 +298,50 @@ let recordSportsBet = null;
     '<li class="nav-item"><a class="nav-link" href="#" data-go="history">History</a></li>');
 })();
 
-// Initialize UI
+(() => {
+  const PRIZES = [10, 50, 25, 100, 15, 250, 20, 75];
+  const WEIGHTS = [20, 10, 18, 6, 20, 2, 16, 8];
+  const COLORS = ['#d90429', '#e85d04', '#9d0208', '#f48c06'];
+  const SEG = 360 / PRIZES.length;
+  let spinning = false;
+
+  const used = () => store.get('spin', '') === new Date().toDateString();
+
+  const view = () => {
+    const bg = PRIZES.map((_, i) => `${COLORS[i % COLORS.length]} ${i * SEG}deg ${(i + 1) * SEG}deg`).join(',');
+    const labels = PRIZES.map((p, i) => `<span style="transform:rotate(${i * SEG + SEG / 2}deg) translateY(-92px)">₱${p}</span>`).join('');
+    return `
+      <div class="wheel-wrap"><div id="wheel" class="wheel" style="background:conic-gradient(${bg})">${labels}</div></div>
+      <p id="spinMsg" class="text-center text-secondary">${used() ? 'You already spun today. Come back tomorrow!' : 'One free spin every day. Win demo credits!'}</p>
+      <button id="spinBtn" class="btn btn-go w-100" ${used() ? 'disabled' : ''}>Spin the wheel</button>`;
+  };
+
+  INFO.spin = () => ['Daily Lucky Spin', view()];
+
+  $('#iBody').addEventListener('click', e => {
+    if (e.target.id !== 'spinBtn' || spinning || used()) return;
+    spinning = true;
+    e.target.disabled = true;
+    store.set('spin', new Date().toDateString());
+
+    let r = Math.random() * WEIGHTS.reduce((a, w) => a + w, 0), i = 0;
+    while ((r -= WEIGHTS[i]) >= 0) i++;
+
+    $('#wheel').style.transform = `rotate(${360 * 5 + 360 - (i * SEG + SEG / 2)}deg)`;
+
+    setTimeout(() => {
+      spinning = false;
+      setBal(bal + PRIZES[i]);
+      toast('+' + money(PRIZES[i]) + ' from Lucky Spin', 'win');
+      const m = $('#spinMsg');
+      if (m) m.textContent = `You won ${money(PRIZES[i])}! Come back tomorrow.`;
+    }, 4200);
+  });
+
+  $('#navMenu .navbar-nav').insertAdjacentHTML('beforeend',
+    '<li class="nav-item"><a class="nav-link" href="#" data-go="spin">Lucky Spin</a></li>');
+})();
+
 setBal(bal);
 vip();
 if (typeof renderSports === 'function') renderSports();

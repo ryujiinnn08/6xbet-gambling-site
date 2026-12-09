@@ -10,7 +10,6 @@
 <body>
   <div id="toasts"></div>
 
-  <!-- Top Navigation Bar -->
   <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container-fluid px-3 px-lg-4">
       <a class="navbar-brand" href="#" data-go="home">6xbEt</a>
@@ -31,16 +30,15 @@
     </div>
   </nav>
 
-  <!-- Main Workspace -->
   <div class="container-fluid px-3 px-lg-4 py-4">
     <div class="row g-4">
 
-      <!-- Left Sidebar -->
       <aside class="col-lg-3 col-xl-2 d-none d-lg-block">
         <div class="side">
           <a href="#" data-go="casino">Casino <span>&rsaquo;</span></a>
           <a href="#" data-go="sports">Sports <span>&rsaquo;</span></a>
           <small>Rewards</small>
+          <a href="#" data-go="spin">Lucky Spin <span>&rsaquo;</span></a>
           <a href="#" data-go="promos">Promotions <span>&rsaquo;</span></a>
           <a href="#" data-go="challenges">Challenges</a>
           <a href="#" data-go="vip">VIP Club</a>
@@ -53,10 +51,8 @@
         </div>
       </aside>
 
-      <!-- Main Content -->
       <main class="col-12 col-lg-9 col-xl-10">
 
-        <!-- Hero Banners -->
         <div class="row g-3">
           <div class="col-12 col-md-6">
             <a href="#" class="banner" data-go="casino">
@@ -82,10 +78,8 @@
           </div>
         </div>
 
-        <!-- Search Bar -->
         <input id="q" type="search" class="form-control search mt-4" placeholder="Search games (Ctrl + K)">
 
-        <!-- VIP Progress -->
         <h2 class="sec">VIP Progress &rsaquo;</h2>
         <div class="vip">
           <div class="d-flex justify-content-between mb-2"><strong>aaron</strong><span id="vipPct">0.00%</span></div>
@@ -93,11 +87,9 @@
           <div class="d-flex justify-content-between mt-2 text-secondary"><span>Unranked</span><span>Bronze</span></div>
         </div>
 
-        <!-- Casino Games Section -->
         <h2 class="sec" id="gh">Casino Games &rsaquo;</h2>
         <div class="row g-3" id="games"></div>
 
-        <!-- Sportsbook Section -->
         <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 mb-2 gap-2" id="sports-section">
           <h2 class="sec my-0">Live &amp; Upcoming Sports &rsaquo;</h2>
           <div class="sports-filter">
@@ -109,7 +101,6 @@
         </div>
         <div class="row g-3" id="sportsList"></div>
 
-        <!-- Responsible Gambling Section -->
         <h2 class="sec" id="rg-section">Play Responsibly &rsaquo;</h2>
         <div class="row g-3">
           <div class="col-12 col-md-6 col-lg-4">
@@ -128,15 +119,13 @@
     </div>
   </div>
 
-  <!-- Footer -->
   <footer class="text-center py-3">
     <small>&copy; 2026 Team 6xBet &middot; Demo credits only. No real money. <br></small>
-    <small> Contact: tip6ers@6xbet.com <br></small> 
+    <small> Contact: tip6ers@6xbet.com <br></small>
     <small>All rights reserved.</small>
   </footer>
 
-  <!-- Casino Game Modal -->
-  <div class="modal fade" id="gameModal" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="gameModal" tabindex="-1" aria-hidden="true" data-bs-theme="dark">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header border-secondary">
@@ -148,8 +137,7 @@
     </div>
   </div>
 
-  <!-- Info / Sports Slip / History Modal -->
-  <div class="modal fade" id="infoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-hidden="true" data-bs-theme="dark">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header border-secondary">
@@ -161,7 +149,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/games.js"></script>
   <script src="js/sports.js"></script>

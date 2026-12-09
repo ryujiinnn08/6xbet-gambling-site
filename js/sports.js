@@ -1,7 +1,3 @@
-/* =========================================================
-   6xbEt Sportsbook: Live & Upcoming Matches + Bet Placement
-   ========================================================= */
-
 const MATCHES = [
   {
     id: 'm1',
@@ -37,7 +33,7 @@ const MATCHES = [
     id: 'm3',
     sport: 'football',
     league: 'UEFA Champions League',
-    status: 'LIVE · 68'',
+    status: "LIVE · 68'",
     live: true,
     home: 'Real Madrid',
     away: 'Manchester City',
@@ -113,7 +109,7 @@ function renderSports(filter = activeSportFilter) {
           </div>
           <div class="d-flex justify-content-between align-items-center my-3">
             <div class="fw-bold">${m.home}<br><span class="text-secondary fw-normal">vs</span> ${m.away}</div>
-            <div class="fs-5 fw-black text-end" style="color:${m.live ? 'var(--go)' : 'var(--muted)'}">${m.score}</div>
+            <div class="fs-5 fw-bolder text-end" style="color:${m.live ? 'var(--hot)' : 'var(--muted)'}">${m.score}</div>
           </div>
         </div>
         <div class="row g-2 mt-1">
@@ -163,7 +159,6 @@ function openSportsSlip(matchId, pickIndex) {
   $$('[data-b]').forEach(btn => btn.addEventListener('click', () => setTimeout(updateEst, 0)));
 
   $('#placeSportBet').onclick = () => {
-    // Temporarily set current game context so Bet History logs the sports wager cleanly
     cur = { name: `Sports: ${eventName}` };
     const stake = takeBet();
     if (!stake) return;
@@ -171,7 +166,6 @@ function openSportsSlip(matchId, pickIndex) {
     infoM.hide();
     toast(`Bet placed on ${pick.label} (${money(stake)}) — Settling match...`);
 
-    // Simulate match outcome after 2.2 seconds and record into Bet History
     setTimeout(() => {
       const winProb = Math.min(0.75, Math.max(0.25, 0.92 / pick.val));
       const won = Math.random() < winProb;
